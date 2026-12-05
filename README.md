@@ -51,8 +51,6 @@ int main() {
 
 ## OUTPUT
 
-
-
-
+<img width="422" height="207" alt="image" src="https://github.com/user-attachments/assets/f859f851-f86e-4381-8bf9-2d4a09c8c3b0" />
 # RESULT:
 The programs are executed successfully.

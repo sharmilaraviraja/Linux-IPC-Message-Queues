@@ -23,7 +23,30 @@ Execute the C Program for the desired output.
 ## C program that receives a message from message queue and display them
 
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/ipc.h>
+#include <sys/msg.h>
 
+struct message {
+    long msg_type;
+    char msg_text[100];
+};
+
+int main() {
+    int msgid;
+    struct message msg;
+
+    msgid = msgget(1234, 0666 | IPC_CREAT);
+
+    msgrcv(msgid, &msg, sizeof(msg.msg_text), 1, 0);
+
+    printf("Received message: %s\n", msg.msg_text);
+
+    msgctl(msgid, IPC_RMID, NULL);
+
+    return 0;
+}
 
 
 ## OUTPUT
